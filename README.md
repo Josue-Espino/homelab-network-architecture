@@ -303,3 +303,35 @@ This project demonstrates experience with:
 - Service monitoring
 - Remote administration
 - Infrastructure documentation
+
+---
+
+## Current Network and Access Boundaries
+
+**Review status:** Audited  
+**Last reviewed:** September 2026
+
+This repository describes the current homelab LAN architecture centered on `192.168.200.0/24`.
+
+The current network includes the router at `192.168.200.1` and Raspberry Pi infrastructure at `192.168.200.178`. The security monitoring environment documented in the separate infrastructure stack uses Wazuh at `192.168.200.180`.
+
+### Service exposure model
+
+The architecture distinguishes between infrastructure services and management interfaces:
+
+| Service / Interface | Role | Intended boundary |
+|---|---|---|
+| DNS | Network service | Internal homelab network |
+| SSH | System administration | Trusted management sources |
+| Nginx Proxy Manager 80/443 | Reverse-proxy traffic | Service-facing |
+| Nginx Proxy Manager 81 | Administrative interface | Trusted management sources |
+| Uptime Kuma | Monitoring | Internal service / management access |
+| Wazuh | Security management | Trusted homelab management access |
+
+The exact firewall implementation for each service is maintained in the relevant project documentation. This architecture document describes the intended role and trust boundary rather than serving as the authoritative firewall configuration.
+
+### Historical project note
+
+Some older repositories in the homelab portfolio use different lab networks, including `192.168.56.0/24`. Those addresses represent historical or isolated exercises and should not be interpreted as part of the current `192.168.200.0/24` homelab.
+
+**No live network configuration was changed as part of this documentation update.**
